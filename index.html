@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskly - Interactive To-Do List</title>
+  <meta name="description" content="Taskly is a simple to-do list that saves your tasks in your browser using localStorage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#task-input">Skip to the task input</a>
+
+  <div class="app">
+    <!-- Left panel: brand, date and progress summary -->
+    <aside class="summary" aria-labelledby="app-title">
+      <header>
+        <h1 id="app-title" class="brand">Taskly</h1>
+        <p class="today"><time id="today"></time></p>
+      </header>
+
+      <section class="progress-block" aria-labelledby="progress-title">
+        <h2 id="progress-title" class="summary-heading">Today's progress</h2>
+        <p class="percent"><span id="percent">0%</span> done</p>
+        <div id="progress" class="progress" role="progressbar" aria-label="Share of tasks completed"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <dl class="stats">
+        <div><dt>Total</dt><dd id="stat-total">0</dd></div>
+        <div><dt>Active</dt><dd id="stat-active">0</dd></div>
+        <div><dt>Done</dt><dd id="stat-done">0</dd></div>
+      </dl>
+    </aside>
+
+    <!-- Main panel: add form, filters and the task list -->
+    <main class="board">
+      <h2 class="board-title">My tasks</h2>
+      <p id="count" class="count" aria-live="polite">0 tasks left</p>
+
+      <form id="task-form" class="add-form" novalidate>
+        <label class="visually-hidden" for="task-input">New task</label>
+        <input id="task-input" class="add-input" type="text" name="task" maxlength="120"
+               placeholder="What needs doing?" autocomplete="off" aria-describedby="form-error">
+        <button class="btn-add" type="submit">Add task</button>
+      </form>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+
+      <div id="filters" class="filters" role="group" aria-label="Show tasks">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" data-filter="done" aria-pressed="false">Done</button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Task list"></ul>
+      <p id="empty-state" class="empty-state" hidden></p>
+
+      <div class="board-footer">
+        <button id="clear-completed" class="btn-clear" type="button" disabled>Clear completed</button>
+        <p id="storage-status" class="storage-status">Saved automatically in this browser.</p>
+      </div>
+    </main>
+  </div>
+
+  <noscript><p class="noscript">Taskly needs JavaScript to run. Please turn it on in your browser.</p></noscript>
+</body>
+</html>
